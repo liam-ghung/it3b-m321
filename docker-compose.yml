@@ -1,5 +1,13 @@
-# Bewertungsstack: Alle Verbindungen bleiben im Docker-Netz, kein Host-Port.
+# Nur das Gateway ist vom Host erreichbar.
 services:
+  gateway:
+    build:
+      context: .
+      dockerfile: gateway/Dockerfile
+    ports: ["8080:80"]
+    depends_on: [chat-service]
+    networks: [chat-net]
+    restart: unless-stopped
 
   postgres:
     image: postgres:17-alpine

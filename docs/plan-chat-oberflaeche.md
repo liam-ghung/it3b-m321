@@ -14,7 +14,7 @@ Grundlage ist docs/spec-chat-oberflaeche.md. Vor Beginn der Implementierung dies
 
 **Commit** – Gateway und Startseite für den Chat bereitstellen
 
-**Geprüft und korrigiert** – offen
+**Geprüft und korrigiert** – 18.12.2026: Docker-Build erfolgreich. Java belegt lokal 8080, deshalb Test mit temporärer Portfreigabe 18080. Startseite, Verlauf und Stream antworten mit 200, erster Kommentar „verbunden“. Verständnis: Nur das Gateway ist von aussen erreichbar, der Rest bleibt intern. Ohne Pufferung leitet Nginx sofort weiter. Test auf 8080 noch offen.
 
 ## 2. Einstieg und Verlauf · S2
 
