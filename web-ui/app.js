@@ -1,3 +1,4 @@
+import { setupComposer } from "./send.js";
 
 const room = document.querySelector("#room");
 const mobile = document.querySelector("#mobile");
@@ -60,6 +61,7 @@ function openRoom(id) {
     }
     historyError.textContent = "";
     messages.textContent = "Verlauf wird geladen …";
+    setupComposer(active, user, display);
     loadHistory(active);
 }
 

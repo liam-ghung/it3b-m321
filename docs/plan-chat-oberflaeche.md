@@ -42,7 +42,7 @@ Grundlage ist docs/spec-chat-oberflaeche.md. Vor Beginn der Implementierung dies
 
 **Commit** – Nachrichten sicher anzeigen und Entwürfe bei Sendefehlern erhalten
 
-**Geprüft und korrigiert** – offen
+**Geprüft und korrigiert** – Chrome: HTML blieb Text, 2000 Zeichen brachen um, Leerzeichen waren gesperrt. Beim gestoppten Dienst blieb der Entwurf stehen und liess sich danach senden. Verständnis: textContent zeigt Text an, 202 bestätigt die Annahme. Gemeinsamer Browserlauf mit Live-Schritten, Testdatei folgt mit der Wiederverbindung.
 
 ## 4. Live-Stream und Raumwechsel · S3 und S4
 
