@@ -1,0 +1,55 @@
+/* Farben und Fokus gelten für beide Ansichten. */
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+:root { color-scheme:dark; --mint:#82f2c3; --line:#323641; --sub:#b5bac9 }
+body { margin:0; background:#14161d; color:#f5f5fa; font:16px/1.5 system-ui,sans-serif }
+input,select,button { font:inherit; color:inherit; border:1px solid var(--line); border-radius:12px; padding:13px 16px; min-width:0; background:#171921 }
+button,select { cursor:pointer }
+:focus-visible { outline:2px solid var(--mint); outline-offset:2px }
+.primary { background:var(--mint); color:#10281e; font-weight:700; border:0 }
+.primary:hover { background:#aaffd9 }
+button:disabled { opacity:.55; cursor:default }
+.brand { display:flex; align-items:center; gap:10px; font-weight:750 }
+.mark { background:var(--mint); color:#142720; border-radius:11px; font-size:27px; text-align:center; width:38px; line-height:38px }
+.muted,p,h2,small { color:var(--sub); font-weight:450 }
+/* Auf kleinen Geräten bleibt das Formular in der sichtbaren Breite. */
+#entry { display:grid; place-items:center; min-height:100dvh; padding:20px; background:radial-gradient(ellipse at 18% 5%,#213a38,transparent 55%),radial-gradient(ellipse at 90% 96%,#292642,transparent 60%) }
+#join { width:min(100%,440px); min-width:0; display:grid; padding:clamp(22px,5vw,40px); background:#20232c; border:1px solid #393e49; border-radius:24px; box-shadow:0 24px 65px #0004 }
+h1 { font-size:clamp(24px,5vw,34px); letter-spacing:-1.4px; margin:32px 0 0 }
+h1 span { color:var(--mint) }
+p { margin:3px 0 14px }
+label { margin:16px 0 6px; font-size:14px; font-weight:600 }
+#join button { margin-top:28px; display:flex; justify-content:space-between }
+/* Nur der Verlauf scrollt, die Eingabe bleibt erreichbar. */
+#chat { display:grid; grid-template-columns:230px minmax(0,1fr); height:100dvh }
+aside,section { display:flex; flex-direction:column; min-height:0; min-width:0 }
+aside { padding:24px 16px; border-right:1px solid var(--line) }
+aside .brand { padding-left:12px }
+h2 { text-transform:uppercase; letter-spacing:2px; font-size:12px; margin:38px 12px 12px }
+nav button { display:block; width:100%; background:none; border:0; text-align:left }
+nav button:hover { background:#242733 }
+nav [aria-current=true] { background:#203b34; color:var(--mint) }
+#identity { margin-top:auto; padding:16px 10px 0; border-top:1px solid var(--line); overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+section { background:#1c1f28 }
+header,footer,#messages { padding:20px clamp(14px,4vw,56px) }
+header { display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid var(--line) }
+#mobile { display:none }
+#status { text-align:right }
+#status.online { color:var(--mint) }
+#messages { flex:1; overflow:auto }
+article { width:fit-content; max-width:80%; margin:12px 0; overflow-wrap:anywhere }
+article div { padding:10px 15px; background:#303544; border-radius:4px 16px 16px; white-space:pre-wrap }
+article small { display:block; margin:0 3px 4px }
+.mine { margin-left:auto }
+.mine small { text-align:right }
+.mine div { background:#a5f0d2; color:#112c23; border-radius:16px 4px 16px 16px }
+footer { color:#ffb0a8 }
+#compose { display:flex; gap:10px; color:white }
+#draft { flex:1 }
+@media(max-width:720px) {
+  #chat { grid-template-columns:minmax(0,1fr) }
+  aside,#title { display:none }
+  #mobile { display:block; padding:8px }
+  article { max-width:92% }
+  header,footer { padding:12px }
+}

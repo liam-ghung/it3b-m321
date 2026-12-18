@@ -28,7 +28,7 @@ Grundlage ist docs/spec-chat-oberflaeche.md. Vor Beginn der Implementierung dies
 
 **Commit** – Raumwahl und chronologischen Verlauf anzeigen
 
-**Geprüft und korrigiert** – offen
+**Geprüft und korrigiert** – Chrome zeigt den Verlauf und die beiden Räume. Die ID unterscheidet gleichnamige Teilnehmer, reverse bringt die neuesten Nachrichten nach unten. Keine Änderung am Backend.
 
 ## 3. Senden und sichere Darstellung · S6 und S7
 
