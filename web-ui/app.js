@@ -6,7 +6,8 @@ const mobile = document.querySelector("#mobile");
 const nameField = document.querySelector("#name");
 const messages = document.querySelector("#messages");
 const historyError = document.querySelector("#historyError");
-const user = { senderId: crypto.randomUUID() };
+// Auch unter dem internen Docker-Hostnamen sind sichere Zufallswerte verfügbar.
+const user = { senderId: crypto.getRandomValues(new Uint32Array(4)).join("-") };
 let active;
 
 // Ein Fenster behält seine eigene Identität über alle Raumwechsel.

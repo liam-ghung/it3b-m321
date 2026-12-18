@@ -1,28 +1,73 @@
 import { display } from "./app.js";
 
-// Der aktive Raum erhält seine Ereignisse über eine eigene Verbindung.
-export function connect(view, loadHistory) {
-    const stream = new EventSource("/stream?roomId=" + view.id);
+const status = document.querySelector("#status");
 
-    // Nach dem Öffnen auch den Verlauf aus der Zeit vor dem Stream berücksichtigen.
+// Beim Raumwechsel beendet dieselbe Abbruchmeldung Stream und alle Wiederholungen.
+export function connect(view, loadHistory) {
+    let stream;
+    let reconnect;
+    let firstCheck;
+    let secondCheck;
+
+    // Erst nach erfolgreichem Öffnen auf live schalten und Speicherverzögerungen abfangen.
     function opened() {
-        document.querySelector("#status").textContent = "● Verbunden";
-        document.querySelector("#status").className = "online";
+        if (view.signal.aborted) return;
+        status.textContent = "● Verbunden";
+        status.className = "online";
+        clearTimeout(firstCheck);
+        clearTimeout(secondCheck);
         loadHistory(view);
+        firstCheck = setTimeout(loadHistory, 1000, view);
+        secondCheck = setTimeout(loadHistory, 3000, view);
     }
 
-    // Die Nachricht wird wie der Verlauf anhand der ID geprüft.
+    // Die native Wiederverbindung nutzt die letzte ID. Bei endgültigem Fehler neu beginnen.
+    function disconnected() {
+        if (view.signal.aborted) return;
+        status.textContent = "Verbindung verloren – verbinde erneut";
+        status.className = "";
+        if (navigator.onLine && stream.readyState === EventSource.CLOSED) {
+            clearTimeout(reconnect);
+            reconnect = setTimeout(open, 2000);
+        }
+    }
+
+    // Der gemeinsame ID-Abgleich erfasst auch die eigene POST-Antwort.
     function receive(event) {
         display(view, [JSON.parse(event.data)]);
     }
 
-    // Beim Verlassen des Raumes darf kein alter Stream weiterlaufen.
+    // Eine frische Quelle besitzt nach einem Serverneustart keinen veralteten Cursor.
+    function open() {
+        if (view.signal.aborted) return;
+        clearTimeout(reconnect);
+        stream?.close();
+        stream = new EventSource("/stream?roomId=" + view.id);
+        stream.onopen = opened;
+        stream.onmessage = receive;
+        stream.onerror = disconnected;
+    }
+
+    // Ein Browser kann den Netzverlust vor der offenen HTTP-Verbindung melden.
+    function offline() {
+        clearTimeout(reconnect);
+        stream.close();
+        disconnected();
+    }
+
+    // Alte Timer dürfen keinen verlassenen Raum wieder öffnen.
     function close() {
         stream.close();
         clearTimeout(view.retry);
+        clearTimeout(reconnect);
+        clearTimeout(firstCheck);
+        clearTimeout(secondCheck);
     }
 
-    stream.onopen = opened;
-    stream.onmessage = receive;
+    status.textContent = "Verbinde …";
+    status.className = "";
     view.signal.addEventListener("abort", close, { once: true });
+    window.addEventListener("offline", offline, { signal: view.signal });
+    window.addEventListener("online", open, { signal: view.signal });
+    open();
 }

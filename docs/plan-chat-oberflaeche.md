@@ -70,7 +70,7 @@ Grundlage ist docs/spec-chat-oberflaeche.md. Vor Beginn der Implementierung dies
 
 **Commit** – Verbindung wiederherstellen und doppelte Nachrichten verhindern
 
-**Geprüft und korrigiert** – offen
+**Geprüft und korrigiert** – Chrome und Docker-Browserlauf erfolgreich. Verpasste Nachrichten per Verlauf abgleichen, weil der Neustart den Live-Puffer leert. Offline-Ereignis explizit behandeln, da Chrome den Stream noch als offen meldete. Unter dem internen Docker-Namen war randomUUID nicht verfügbar, deshalb vier zufällige 32-Bit-Zahlen als senderId. Die ID ist im Vertrag eine Zeichenkette. S6-Test mit dem gemeinsamen S5-Lauf versioniert.
 
 ## 6. Gesamtabnahme und Anleitung · S1 bis S8
 
