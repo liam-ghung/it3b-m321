@@ -56,7 +56,7 @@ Grundlage ist docs/spec-chat-oberflaeche.md. Vor Beginn der Implementierung dies
 
 **Commit** – Live-Nachrichten je Raum genau einmal anzeigen
 
-**Geprüft und korrigiert** – offen
+**Geprüft und korrigiert** – Chrome mit drei Fenstern: sechs Nachrichten innerhalb von zwei Sekunden, kein Übertritt nach Projekte, nach Wechsel Verlauf und neue Nachricht. Verständnis: Alten Stream schliessen, nur den neuen Raum empfangen. Bereits bekannte IDs unterdrücken doppelte Einträge.
 
 ## 5. Wiederverbindung · S5
 
