@@ -4,7 +4,46 @@ Lernprojekt zum Modul **M321 Verteilte Systeme / Microservices**. Wir bauen geme
 Chat-Anwendung aus mehreren Services, die über eine Message Queue miteinander reden und mit
 docker-compose gestartet werden.
 
-## Für Lernende: so startest du
+## Bewertung 3 – Klassenchat starten
+
+Im frischen Klon genügt Docker mit Compose. Port 8080 muss frei sein.
+Einmal `.env.example` als `.env` kopieren, eine bestehende Datei behalten.
+
+```sh
+docker compose up -d --build
+docker compose ps
+```
+
+In Chrome [localhost:8080](http://localhost:8080) zweimal öffnen.
+Liam und Mia wählen jeweils „Allgemein“. Je drei Texte senden, auch mit Enter.
+Eigene Beiträge stehen rechts. Im dritten Fenster „Projekte“ öffnen und
+anschliessend zu „Allgemein“ wechseln. Bei schmalen Fenstern steht die Raumwahl oben.
+Nur Nginx ist von aussen erreichbar. Bei einem Kaltstart kann der Verlauf
+einige Sekunden brauchen. Die Seite versucht die Verbindung selbst erneut.
+
+### Browserprüfung mit Docker
+
+Bei laufendem Stack einmal das Test-Image bauen und danach den gesamten
+Browserlauf mit dem zweiten Befehl ausführen. Der Test sendet echte, mit
+Test- gekennzeichnete Nachrichten in Allgemein. Nur im Übungsstack ausführen.
+
+```sh
+docker build -t it3b-chat-tests browser-tests
+docker run --rm --network chat-net it3b-chat-tests
+```
+
+Playwright prüft mit Chromium drei Fenster, Wechsel, Zeitgrenze, fremdes
+HTML, lange Texte, Offline-Betrieb, Entwürfe und doppelte IDs nach Neuverbindung.
+Für die manuelle Prüfung zusätzlich `docker compose restart chat-service`
+ausführen und nach Wiederverfügbarkeit zwei Texte senden. Beide Fenster
+müssen nach dem Verbindungsabbruch automatisch wieder alle Texte einmal zeigen.
+Mit `docker compose stop chat-service` das Senden bei Ausfall prüfen.
+Der Text muss im Feld bleiben. Nach `docker compose start chat-service`
+denselben Entwurf erneut abschicken.
+
+[Spezifikation](docs/spec-chat-oberflaeche.md) · [Plan](docs/plan-chat-oberflaeche.md)
+
+## Für Lernende: Entwicklungsumgebung
 
 1. Dieses Repository **forken** (Button «Fork» oben rechts).
 2. Deinen Fork klonen:
@@ -21,17 +60,16 @@ Alle Aufgaben werden in **deinem Fork** gelöst. Das Original-Repository bleibt 
 
 | Baustein | Technologie | Aufgabe |
 |---|---|---|
-| chat-service | Spring Boot 3, Java 21 | REST-API, liefert Nachrichten live per SSE, prüft das Login-Token |
+| chat-service | Spring Boot 3, Java 21 | REST-API und Live-Nachrichten per SSE |
 | batch-writer | Spring Boot 3, Java 21 | Schreibt Nachrichten gebündelt und wiederholbar in PostgreSQL |
 | gateway | nginx | Einziger nach aussen offener Port, Reverse Proxy |
-| keycloak | Keycloak | Login (OIDC) |
+| keycloak (geplant) | Keycloak | Login (OIDC) |
 | rabbitmq | RabbitMQ | Message Queue zwischen den Services |
 | postgres | PostgreSQL | Speichert den Chat-Verlauf |
-| Web-UI | React | Browser-Client |
-| Desktop-UI | JavaFX | Zweiter Client gegen dieselbe API |
+| Web-UI | HTML, CSS, JavaScript | Browser-Client |
+| Desktop-UI (geplant) | JavaFX | Zweiter Client gegen dieselbe API |
 
-Der aktuelle Bewertungsstack läuft vollständig im Docker-Netz `chat-net` und veröffentlicht
-keinen Port. Das Gateway und die Clients gehören zum späteren Ausbau.
+Der Stack nutzt das Docker-Netz `chat-net`. Nur das Gateway veröffentlicht Port 8080.
 
 ## Dokumente
 
@@ -83,13 +121,14 @@ Die vollständigen Regeln stehen in [`CLAUDE.md`](CLAUDE.md).
 | Ausfälle | Automatische Wiederholung bei DB-Ausfall, ungültige Nachrichten einzeln in DLQ |
 | Skalierung | Mehrere Writer als Competing Consumers an derselben Queue |
 | Tests | 45 Maven-Tests mit echtem RabbitMQ/PostgreSQL; Bewertung 2: `scripts/acceptance-live.py all` prüft S2–S8 in Reihenfolge |
-| Später | Login, Raumverwaltung, Gateway und Benutzeroberflächen |
+| Gateway und Web-UI | Nginx auf 8080, zwei Räume, SSE und Verlaufsabgleich nach Verbindungsabbruch |
+| Später | Login, Raumverwaltung und Desktop-Client |
 
 Die älteren Dokumente `PLANUNG.md` und `docs/UMSETZUNG.md` beschreiben den ursprünglichen
 Bootstrap. Insbesondere Ports, Queue-Namen und die dort noch fehlende Speicherung sind
 durch die Batch-Writer-Spezifikation für Bewertung 1 überholt.
 
-## Lokal starten
+## Backend entwickeln und testen
 
 Voraussetzungen: Java 21, Maven und laufende Docker Engine. Im Projektverzeichnis
 einmal `.env.example` nach `.env` kopieren (Windows: `copy .env.example .env`,
@@ -103,7 +142,7 @@ docker compose ps
 ```
 
 `mvn clean test` startet eigene kurzlebige PostgreSQL- und RabbitMQ-Testcontainer mit
-zufälligen Testports. Der Compose-Stack selbst veröffentlicht keine Ports. Es werden
+zufälligen Testports. Für die frühere Abnahme ohne offene Ports den Tag `bewertung-2` verwenden. Es werden
 keine Tests übersprungen, wenn Docker fehlt; dann schlägt der Lauf sichtbar fehl.
 
 Health lässt sich innerhalb des Netzes prüfen:

@@ -16,3 +16,8 @@ out/
 .env
 tmp/
 __pycache__/
+
+# Lokale Sitzungen und Protokolle des Probe-Code-Reviews
+.grill/
+docs/grill-protokoll-*.md
+node_modules/

@@ -84,7 +84,7 @@ Grundlage ist docs/spec-chat-oberflaeche.md. Vor Beginn der Implementierung dies
 
 **Commit** – Startanleitung und Gesamtabnahme der Chat-Oberfläche dokumentieren
 
-**Geprüft und korrigiert** – offen
+**Geprüft und korrigiert** – 18.12.2026: Frischer Klon f262215, nur .env.example als Vorlage, alle fünf Dienste erfolgreich gebaut und gestartet. Die unveränderte Compose-Konfiguration veröffentlicht ausschliesslich gateway:8080. Jetty belegt auf diesem Rechner 8080. Deshalb separates Netz und Testport 18081 im Klon, 18080 im Arbeitsprojekt. S1 auf dem geforderten Host-Port nicht praktisch bestätigt. Chrome prüfte S2–S7 mit drei Fenstern, Offline-Modus und tatsächlichem Stop/Start des Chat-Service. Docker-Browserlauf ebenfalls grün. S8: Kommentare, Anleitung und Git-Dateiliste geprüft. Erkenntnisse: Frischer Klon deckt versteckte lokale Abhängigkeiten auf, zwei Treffer für eine ID wären eine Dublette. Abweichung: Browserprüfungen liefen gemeinsam, die Oberfläche wurde vor der Aufteilung auf die einzelnen Commits integriert getestet. Die Ansicht selbst dient statt einer laufenden Nummer als eindeutige Kennung beim Raumwechsel.
 
 ## Abschluss
 
